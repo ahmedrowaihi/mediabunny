@@ -84,7 +84,7 @@ test('Transmux dtsc MP4 into Matroska', async () => {
 test('Transmux dtsc MP4 into MPEG-TS', async () => {
 	await expectTransmuxToPreservePackets(
 		DTSC_FILE,
-		new MpegTsOutputFormat(),
+		new MpegTsOutputFormat({ muxDelay: 0 }),
 		MPEG_TS_TIMESTAMP_TOLERANCE,
 	);
 });
@@ -100,7 +100,7 @@ test('Transmux esds MP4 into Matroska', async () => {
 test('Transmux esds MP4 into MPEG-TS', async () => {
 	await expectTransmuxToPreservePackets(
 		ESDS_FILE,
-		new MpegTsOutputFormat(),
+		new MpegTsOutputFormat({ muxDelay: 0 }),
 		MPEG_TS_TIMESTAMP_TOLERANCE,
 	);
 });

@@ -65,7 +65,7 @@ test('reads and writes AC-3 in MPEG-TS', async () => {
 	expect(await originalAudioTrack.getInternalCodecId()).toBe(0x81);
 
 	const output = new Output({
-		format: new MpegTsOutputFormat(),
+		format: new MpegTsOutputFormat({ muxDelay: 0 }),
 		target: new BufferTarget(),
 	});
 
@@ -108,7 +108,7 @@ test('reads and writes E-AC-3 in MPEG-TS', async () => {
 	expect(await originalAudioTrack.getInternalCodecId()).toBe(0x87);
 
 	const output = new Output({
-		format: new MpegTsOutputFormat(),
+		format: new MpegTsOutputFormat({ muxDelay: 0 }),
 		target: new BufferTarget(),
 	});
 
@@ -623,7 +623,7 @@ test('E-AC-3 7.1 in MP4', async () => {
 
 test('E-AC-3 dependent substreams in MPEG-TS', async () => {
 	const output = new Output({
-		format: new MpegTsOutputFormat(),
+		format: new MpegTsOutputFormat({ muxDelay: 0 }),
 		target: new BufferTarget(),
 	});
 	const source = new EncodedAudioPacketSource('eac3');
